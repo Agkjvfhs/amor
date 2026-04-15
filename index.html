@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #020617 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow-x: hidden;
+            color: white;
+        }
+        
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes sparkle {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(239, 68, 68, 0.25);
+        }
+        
+        .btn-heart {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-heart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);
+        }
+        
+        .btn-heart:active {
+            transform: scale(0.97);
+        }
+        
+        .photo-container {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .photo-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, white 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 0.6s ease-out forwards;
+        }
+        
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .reveal-item.visible {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .level-indicator {
+            background: linear-gradient(90deg, #dc2626, #f43f5e, #ec4899);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 30px rgba(239, 68, 68, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div id="hearts-bg"></div>
+    
+    <div class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
+        
+        <!-- PANTALLA INICIO -->
+        <div id="screen-start" class="text-center max-w-2xl mx-auto">
+            <div class="mb-10">
+                <div class="text-8xl mb-6 animate-[pulse_2s_ease-in-out_infinite]">❤️</div>
+                <h1 class="text-4xl md:text-5xl font-bold glow-text mb-4">Tienes un mensaje</h1>
+                <p class="text-gray-400 text-lg mb-8">Un juego muy especial para ti...</p>
+            </div>
+            
+            <button onclick="startGame()" class="btn-heart px-10 py-4 rounded-full text-white font-bold text-xl shadow-xl">
+                🎮 Empezar
+            </button>
+        </div>
+        
+        <!-- PANTALLA NIVEL 1 -->
+        <div id="screen-level1" class="hidden max-w-3xl mx-auto w-full">
+            <div class="mb-6">
+                <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div id="progress" class="h-full level-indicator transition-all duration-700" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold mb-2">Nivel 1: Encuentra los corazones escondidos</h2>
+                <p class="text-gray-400">Haz click sobre la foto para revelar el mensaje</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div onclick="photoClicked(1)" id="photo1" class="photo-container card-hover cursor-pointer h-72 relative">
+                    <img src="https://assets.kiloapps.io/org_0308f667-6873-4811-bcdb-5384569d6f07/82cf2a97-0e72-4a85-b37a-c317a397da8c/f9fbdd93-09fd-49d9-93aa-7271482c145a.jpg" class="w-full h-full object-cover" alt="">
+                    <div class="absolute bottom-4 left-4 z-20">
+                        <span class="bg-black/60 px-3 py-1 rounded-full text-sm">1/3</span>
+                    </div>
+                </div>
+                
+                <div onclick="photoClicked(2)" id="photo2" class="photo-container card-hover cursor-pointer h-72 relative">
+                    <img src="https://assets.kiloapps.io/org_0308f667-6873-4811-bcdb-5384569d6f07/82cf2a97-0e72-4a85-b37a-c317a397da8c/576e042b-e12e-47f9-9b1c-31e002c565e0.jpg" class="w-full h-full object-cover" alt="">
+                    <div class="absolute bottom-4 left-4 z-20">
+                        <span class="bg-black/60 px-3 py-1 rounded-full text-sm">2/3</span>
+                    </div>
+                </div>
+                
+                <div onclick="photoClicked(3)" id="photo3" class="photo-container card-hover cursor-pointer md:col-span-2 h-80 relative">
+                    <img src="https://assets.kiloapps.io/org_0308f667-6873-4811-bcdb-5384569d6f07/82cf2a97-0e72-4a85-b37a-c317a397da8c/cfb07e4b-bfdf-4421-bca7-3d7d28a21b92.jpg" class="w-full h-full object-cover" alt="">
+                    <div class="absolute bottom-4 left-4 z-20">
+                        <span class="bg-black/60 px-3 py-1 rounded-full text-sm">3/3 (Juntos ✨)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p id="clicks-left" class="text-center text-gray-500">Faltan 3 fotos por descubrir</p>
+        </div>
+        
+        <!-- PANTALLA MENSAJE FINAL -->
+        <div id="screen-final" class="hidden max-w-2xl mx-auto text-center">
+            <div class="reveal-item">
+                <div class="text-9xl mb-8 animate-[pulse_2s_ease-in-out_infinite]">❤️</div>
+                
+                <h1 class="text-4xl md:text-6xl font-bold glow-text mb-6">TE AMO MUCHO</h1>
+                
+                <div class="space-y-4 text-xl text-gray-200 mb-10">
+                    <p class="reveal-item">Cada momento contigo es el mejor de mi vida.</p>
+                    <p class="reveal-item">Gracias por ser tu, por estar siempre, por hacerme sentir la persona mas feliz del mundo.</p>
+                    <p class="reveal-item">No hay nada que desee mas que estar contigo siempre.</p>
+                    <p class="reveal-item font-bold text-red-400">Te amo mas de lo que las palabras pueden explicar. 💖</p>
+                </div>
+                
+                <div class="flex flex-col gap-4 items-center">
+                    <button onclick="restart()" class="btn-heart px-8 py-3 rounded-full text-white font-bold">
+                        Volver a jugar 🎮
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let clickedPhotos = new Set();
+        let gameStarted = false;
+        
+        function createBackgroundHearts() {
+            const container = document.getElementById('hearts-bg');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart text-red-500/30';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                heart.style.animationDelay = Math.random() * 4 + 's';
+                heart.innerHTML = '❤';
+                container.appendChild(heart);
+            }
+        }
+        
+        function startGame() {
+            gameStarted = true;
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-level1').classList.remove('hidden');
+            createBackgroundHearts();
+        }
+        
+        function photoClicked(num) {
+            if (!gameStarted) return;
+            if (clickedPhotos.has(num)) return;
+            
+            clickedPhotos.add(num);
+            
+            const photo = document.getElementById('photo' + num);
+            
+            // Efecto chispa
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = (Math.random() * 100) + '%';
+                sparkle.style.top = (Math.random() * 100) + '%';
+                sparkle.style.animationDelay = (Math.random() * 0.3) + 's';
+                photo.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+            
+            // Actualizar progreso
+            const progress = (clickedPhotos.size / 3) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            document.getElementById('clicks-left').textContent = `Faltan ${3 - clickedPhotos.size} fotos por descubrir`;
+            
+            if (clickedPhotos.size === 3) {
+                setTimeout(showFinalMessage, 800);
+            }
+        }
+        
+        function showFinalMessage() {
+            document.getElementById('screen-level1').classList.add('hidden');
+            document.getElementById('screen-final').classList.remove('hidden');
+            
+            // Animar revelacion de texto
+            setTimeout(() => {
+                document.querySelectorAll('.reveal-item').forEach((item, i) => {
+                    setTimeout(() => {
+                        item.classList.add('visible');
+                    }, i * 500);
+                });
+            }, 400);
+            
+            // Llover corazones
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'fixed pointer-events-none text-2xl z-50';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '-50px';
+                    heart.innerHTML = ['❤️', '💕', '💖', '💗', '✨'][Math.floor(Math.random() * 5)];
+                    document.body.appendChild(heart);
+                    
+                    let pos = -50;
+                    const speed = 2 + Math.random() * 3;
+                    const drift = (Math.random() - 0.5) * 2;
+                    
+                    function fall() {
+                        pos += speed;
+                        heart.style.top = pos + 'px';
+                        heart.style.transform = `translateX(${Math.sin(pos / 30) * 20}px) rotate(${pos}deg)`;
+                        if (pos < window.innerHeight + 50) {
+                            requestAnimationFrame(fall);
+                        } else {
+                            heart.remove();
+                        }
+                    }
+                    fall();
+                }, i * 100);
+            }
+        }
+        
+        function restart() {
+            clickedPhotos.clear();
+            document.getElementById('hearts-bg').innerHTML = '';
+            document.getElementById('progress').style.width = '0%';
+            document.getElementById('screen-final').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+            document.querySelectorAll('.reveal-item').forEach(item => item.classList.remove('visible'));
+        }
+        
+        // Crear corazones al hacer click en cualquier parte
+        document.addEventListener('click', (e) => {
+            if (!gameStarted) return;
+            const heart = document.createElement('div');
+            heart.className = 'fixed pointer-events-none text-xl z-50';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.innerHTML = ['❤️', '💕', '💖'][Math.floor(Math.random() * 3)];
+            document.body.appendChild(heart);
+            
+            let opacity = 1;
+            let y = 0;
+            function animate() {
+                y -= 2;
+                opacity -= 0.02;
+                heart.style.transform = `translateY(${y}px)`;
+                heart.style.opacity = opacity;
+                if (opacity > 0) requestAnimationFrame(animate);
+                else heart.remove();
+            }
+            animate();
+        });
+    </script>
+</body>
+</html>
